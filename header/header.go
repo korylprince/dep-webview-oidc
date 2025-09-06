@@ -13,6 +13,8 @@ import (
 	"io"
 	"net/http"
 
+	"github.com/korylprince/dep-webview-oidc/header/apple"
+
 	"github.com/groob/plist"
 	"go.mozilla.org/pkcs7"
 )
@@ -72,19 +74,7 @@ type MachineInfo struct {
 	// This field is not a part of the MachineInfo itself.
 	Origin Origin `plist:"-"`
 
-	IMEI                        string `plist:"IMEI,omitempty"`
-	Language                    string `plist:"LANGUAGE,omitempty"`
-	MDMCanRequestSoftwareUpdate bool   `plist:"MDM_CAN_REQUEST_SOFTWARE_UPDATE,omitempty"`
-	MEID                        string `plist:"MEID,omitempty"`
-	OSVersion                   string `plist:"OS_VERSION,omitempty"`
-	PairingToken                string `plist:"PAIRING_TOKEN,omitempty"`
-	Product                     string `plist:"PRODUCT"`
-	Serial                      string `plist:"SERIAL"`
-	SoftwareUpdateDeviceID      string `plist:"SOFTWARE_UPDATE_DEVICE_ID"`
-	SupplementalBuildVersion    string `plist:"SUPPLEMENTAL_BUILD_VERSION,omitempty"`
-	SupplementalOSVersionExtra  string `plist:"SUPPLEMENTAL_OS_VERSION_EXTRA,omitempty"`
-	UDID                        string `plist:"UDID"`
-	Version                     string `plist:"VERSION"`
+	apple.MachineInfo
 
 	// VerifyContext is optionally populated by VerifyFuncs set on the Parser.
 	// Parser.Parse guarantees VerifyContext to be non-nil

@@ -105,7 +105,7 @@ func (s *Service) RedirectHandler() http.Handler {
 		state := uuid.New().String()
 
 		log.Attrs(r.Context(),
-			slog.String("serial", info.Serial),
+			slog.String("serial", info.SERIAL),
 			slog.String("udid", info.UDID),
 			slog.String("state", state),
 		)
@@ -155,7 +155,7 @@ func (s *Service) CallbackHandler() http.Handler {
 		}
 
 		log.Attrs(r.Context(),
-			slog.String("serial", info.Serial),
+			slog.String("serial", info.SERIAL),
 			slog.String("udid", info.UDID),
 		)
 
